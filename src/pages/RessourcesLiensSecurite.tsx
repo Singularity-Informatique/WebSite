@@ -65,7 +65,7 @@ const CYBER_RESOURCES: UsefulResource[] = [
   },
   {
     title: "CERT-FR",
-    url: "https://www.cert.ssi.gouv.fr/",
+    url: "https://cert.cyber.gouv.fr/",
     description:
       "Le centre gouvernemental de veille et d'alerte sur les cyberattaques : avis de vulnérabilités, campagnes de rançongiciels et bulletins officiels.",
     forWhat: "Suivre les alertes et cyberattaques",

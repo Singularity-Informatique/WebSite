@@ -7,14 +7,16 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 /* ---------------------------------------------------------------------------
  * MENTIONS LÉGALES
  * Rédigées à partir des informations réellement connues de l'activité
- * (cf. src/config.ts). Éléments réellement connus : dénomination, activité,
- * zone, courriel, téléphone, statut (entreprise individuelle), SIREN.
- * Le champ « Adresse » reste marqué « À compléter » tant qu'il n'est pas
- * communiqué : aucune information juridique n'est inventée.
- * Voir README pour la liste des éléments à fournir avant publication.
+ * (cf. src/config.ts) : dénomination, activité, zone, courriel, téléphone,
+ * statut (entreprise individuelle), SIREN, SIRET.
+ * L'identité civile de l'exploitant et l'adresse professionnelle
+ * (SITE.ownerName, SITE.address) sont les seuls éléments non encore
+ * communiqués : ils s'affichent en « À compléter » tant qu'ils manquent,
+ * sans qu'aucune information soit inventée.
+ * Voir README — section « Informations à compléter ».
  * ------------------------------------------------------------------------- */
 
-const LAST_UPDATE = "15 novembre 2026";
+const LAST_UPDATE = "25 décembre 2026";
 
 function Label({ children }: { children: string }) {
   return (
@@ -52,8 +54,9 @@ export default function MentionsLegales() {
           <Value>{SITE.name}</Value>
           <Label>Activité</Label>
           <Value>
-            Maintenance, dépannage, nettoyage, installation, configuration, optimisation, 
-            sécurisation et sauvegarde d'ordinateurs et systèmes informatiques.
+            Maintenance, dépannage, nettoyage, installation, configuration,
+            optimisation, sécurisation et sauvegarde d&apos;ordinateurs et
+            systèmes informatiques.
           </Value>
           <Label>Zone d'intervention</Label>
           <Value>{SITE.zone}</Value>
@@ -80,17 +83,18 @@ export default function MentionsLegales() {
             Entreprise individuelle
           </Value>
           <Label>Immatriculation (SIREN)</Label>
-          <Value>
-            109 721 324
-          </Value>
+          <Value>109 721 324</Value>
+          <Label>Établissement (SIRET)</Label>
+          <Value>{SITE.siret}</Value>
         </dl>
       </LegalSection>
 
       <LegalSection index="02" title="Responsable de publication">
         <p>
-          La direction de la publication est assurée par l'éditeur du site
-          (entreprise individuelle), tel qu'identifié à la section 01. Aucune
-          information de nature distincte ne s'y rattache.
+          La direction de la publication est assurée par l&apos;exploitant de
+          l&apos;entreprise individuelle identifié à la section 01 (nom et
+          prénom, adresse professionnelle). Aucune information de nature
+          distincte ne s&apos;y rattache.
         </p>
       </LegalSection>
 
@@ -187,12 +191,9 @@ export default function MentionsLegales() {
           contractuel. Les prestations n'engagent l'éditeur qu'après
           confirmation directe, selon les modalités convenues avec chaque
           personne et telles qu'encadrées par les{" "}
-          <a
-            href="#/cgps"
-            className="text-ambre2 underline decoration-orange/40 underline-offset-4 transition-colors hover:decoration-orange2"
-          >
+          <Link to="/cgps" className={LEGAL_LINK}>
             Conditions générales de prestation de services
-          </a>
+          </Link>
           .
         </p>
         <p>
@@ -242,13 +243,13 @@ export default function MentionsLegales() {
           Une réponse est apportée dans un délai raisonnable. Pour un signalement
           urgent en matière de cybersécurité, les organismes officiels de la
           page{" "}
-          <a
-            href="#/ressources/liens/securite-informatique"
-            className="text-ambre2 underline decoration-orange/40 underline-offset-4 transition-colors hover:decoration-orange2"
+          <Link
+            to="/ressources/liens/securite-informatique"
+            className={LEGAL_LINK}
           >
             Liens utiles
-          </a>{" "}
-          restent le premier point d'appui.
+          </Link>{" "}
+          restent le premier point d&apos;appui.
         </p>
       </LegalSection>
 

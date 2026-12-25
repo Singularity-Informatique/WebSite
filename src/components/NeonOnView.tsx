@@ -34,10 +34,10 @@ export default function NeonOnView() {
         }
       },
       /* Bande centrale : le cadre de référence est réduit à la zone comprise
-         entre 35 % et 65 % de la hauteur de l'écran. Une carte n'est donc
+         entre 40 % et 60 % de la hauteur de l'écran. Une carte n'est donc
          allumée que tant qu'elle occupe cette bande, et s'éteint dès qu'elle
          en sort — par le haut comme par le bas. */
-      { threshold: 0, rootMargin: "-35% 0px -35% 0px" }
+      { threshold: 0, rootMargin: "-40% 0px -40% 0px" }
     );
 
     const observes = new WeakSet<Element>();

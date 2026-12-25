@@ -9,23 +9,30 @@ import { SITE, isEmailPlaceholder } from "@/config";
 
 /**
  * Réseaux sociaux du pied de page : profils publics de l'activité
- * (X, Mastodon, Instagram).
+ * (X, Instagram, Mastodon).
+ *
+ * Couleurs : celles des marques, en aplat. Le noir officiel de X
+ * (#000000) serait invisible sur le fond sombre : il est remplacé par le
+ * blanc chromé du site. Instagram et Mastodon gardent leur teinte exacte.
  */
 const SOCIAL_LINKS = [
   {
     name: "X",
     url: "https://x.com/Singularity_FR",
     Logo: FaXTwitter,
-  },
-  {
-    name: "Mastodon",
-    url: "https://mastodon.social/@Singularity_Informatique",
-    Logo: SiMastodon,
+    color: "#f1f2f4",
   },
   {
     name: "Instagram",
     url: "https://www.instagram.com/singularity_informatique",
     Logo: SiInstagram,
+    color: "#ff0069",
+  },
+  {
+    name: "Mastodon",
+    url: "https://mastodon.social/@Singularity_Informatique",
+    Logo: SiMastodon,
+    color: "#6364ff",
   },
 ];
 
@@ -45,15 +52,20 @@ export default function Footer() {
           <Logo
             markClassName="h-[100px] w-[100px] md:h-[100px] md:w-[100px]"
             textClassName="text-[28px]"
-            /* Tablette et laptop (2 colonnes) : largeur de colonne insuffisante
-               pour un logo horizontal → il se dispose verticalement pour ne
-               pas déborder sur Services.
-               Très grand écran (2xl) : 5 colonnes, retour du logo en ligne avec
-               l'emblème à gauche du nom (~379 px disponibles dans la colonne). */
-            linkClassName="gap-5 md:flex-col md:items-start md:gap-3 2xl:flex-row 2xl:items-center 2xl:gap-5"
+            /* Logo en colonne jusqu'à 2xl : sur téléphone, l'emblème de
+               100 px + l'espacement + le mot (≈ 384 px au total) dépassaient
+               la largeur disponible (~350 px à 390 px de large), ce qui
+               rognait la fin du mot. En colonne, la largeur se limite au mot
+               (≈ 264 px). Très grand écran (2xl) : 5 colonnes, retour du logo
+               en ligne, l'emblème à gauche du nom. */
+            linkClassName="flex-col items-start gap-3 2xl:flex-row 2xl:items-center 2xl:gap-5"
           />
           <p className="mt-6 max-w-xs font-display text-sm font-medium text-blanc">
-            {SITE.signature}
+            {SITE.signature.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-texte2">
             Services informatiques et sécurité numérique pour particuliers.
@@ -143,7 +155,8 @@ export default function Footer() {
                   className="group inline-flex items-center gap-2.5 text-[13px] whitespace-nowrap text-texte2 transition-colors hover:text-blanc"
                 >
                   <social.Logo
-                    className="h-4 w-4 flex-none text-orange2/80 transition-colors group-hover:text-orange2"
+                    className="h-4 w-4 flex-none opacity-90 transition-opacity group-hover:opacity-100"
+                    style={{ color: social.color }}
                     aria-hidden="true"
                   />
                   {social.name}

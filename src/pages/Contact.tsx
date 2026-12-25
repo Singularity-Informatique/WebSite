@@ -1,5 +1,5 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   Check,
@@ -75,6 +75,24 @@ export default function Contact() {
   const [subject, setSubject] = useState("");
   const [serviceRef, setServiceRef] = useState("");
   const [messageLength, setMessageLength] = useState(0);
+
+  const [searchParams] = useSearchParams();
+
+  // Pré-sélection du sujet et du service depuis le paramètre ?ref=XXX
+  // (ex. lien « Demander l'offre » depuis une fiche forfait).
+  useEffect(() => {
+    const ref = searchParams.get("ref");
+    if (!ref) return;
+    const prestation = SERVICES.flatMap((s) => s.prestations).find(
+      (p) => p.ref === ref
+    );
+    if (!prestation) return;
+    const service = SERVICES.find((s) =>
+      s.prestations.some((p) => p.ref === ref)
+    );
+    if (service) setSubject(service.name);
+    setServiceRef(ref);
+  }, [searchParams]);
 
   const selectedCategory = SERVICES.find((s) => s.name === subject);
   const availableServices = selectedCategory?.prestations ?? [];

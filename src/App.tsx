@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
-  HashRouter,
+  BrowserRouter,
   Navigate,
   Route,
   Routes,
@@ -201,13 +201,17 @@ function AnimatedRoutes() {
 /**
  * Application Singularity.
  *
- * Routage par hash (#/chemin) : compatible avec GitHub Pages sans
- * configuration serveur — chaque page reste accessible directement
- * par son URL, y compris dans un sous-chemin de dépôt.
+ * Routage par URL propres (/services/…, /contact…) : au build, une copie de
+ * l'application est générée dans chaque dossier de route et dans 404.html
+ * pour que GitHub Pages serve les liens profonds, y compris sous un
+ * sous-chemin de dépôt (basename déduit de la base Vite).
  */
+const ROUTER_BASENAME =
+  import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter basename={ROUTER_BASENAME}>
       <ImageProtection />
       <ScrollToTop />
       <RouteAnnouncer />
@@ -243,6 +247,6 @@ export default function App() {
       <TechMarquee />
 
       <Footer />
-    </HashRouter>
+    </BrowserRouter>
   );
 }

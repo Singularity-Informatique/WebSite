@@ -299,9 +299,9 @@
 }
 .marquee-track {
   /* La translation couvre une moitié de rail (~7 500 px, 6 blocs) :
-     durée calibrée ≈ 9,4 px/s, identique sur toutes les machines
+     durée calibrée ≈ 10,7 px/s, identique sur toutes les machines
      (le réglage système « réduire les animations » ne la modifie pas). */
-  animation: marquee 800s linear infinite;
+  animation: marquee 700s linear infinite;
   will-change: transform;
 }
 

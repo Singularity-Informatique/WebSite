@@ -14,7 +14,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
  * jours, pratique de secteur) reste ajustable.
  * ------------------------------------------------------------------------- */
 
-const LAST_UPDATE = "15 novembre 2026";
+const LAST_UPDATE = "25 décembre 2026";
 
 /** Valeur clé d'une liste ou d'une phrase (mis en évidence). */
 function Val({ children }: { children: ReactNode }) {
@@ -45,7 +45,7 @@ function Lien({ to, children }: { to: string; children: ReactNode }) {
 export default function Cgps() {
   usePageMeta(
     "CGPS — Conditions générales de prestation de services",
-    "Conditions générales de prestation de services de Singularity-informatique : diagnostic, devis, sauvegarde des données, responsabilité, confidentialité, paiement et garantie des interventions."
+    "Conditions générales de prestation de services de Singularity-informatique : diagnostic, devis, sauvegarde des données, responsabilité, paiement et garantie."
   );
 
   return (
@@ -140,19 +140,22 @@ export default function Cgps() {
         <p>
           Le diagnostic consiste en une analyse méthodique de la machine :
           état matériel, état logiciel, performances et sécurité. Il débouche
-          sur la restitution d'un rapport et la proposition de suites
-          possibles, sans obligation pour le client d'engager une
+          sur la restitution d&apos;un rapport et la proposition de suites
+          possibles, sans obligation pour le client d&apos;engager une
           réparation.
         </p>
         <p>
-          Le diagnostic est une prestation en soi, qui peut donner lieu à
-          facturation. Son mode de facturation — état des lieux inclus, part
-          déduite en cas de réparation validée — est <Val>annoncé avant le
-          début du diagnostic</Val> ou précisé sur le devis. À défaut
-          d'information préalable, aucun frais de diagnostic n'est facturé.
+          Le diagnostic DIA-001 est facturé <Val>40 €</Val> lorsqu&apos;il est
+          réalisé seul. Il est <Val>offert (0 €)</Val> lorsque le client
+          confie ensuite au prestataire une réparation ou une autre prestation
+          : le devis de la prestation confiée mentionne alors expressément ce
+          diagnostic offert. Le mode de facturation applicable est annoncé
+          avant le début du diagnostic et rappelé sur le devis. À défaut
+          d&apos;information préalable, aucun frais de diagnostic n&apos;est
+          facturé.
         </p>
         <ClauseCadre>
-          Aucun coût n'est engagé sans que vous en ayez été informé
+          Aucun coût n&apos;est engagé sans que vous en ayez été informé
           au préalable.
         </ClauseCadre>
       </LegalSection>
@@ -169,13 +172,20 @@ export default function Cgps() {
         <p>
           Vous certifiez disposer du matériel concerné et de{" "}
           <Val>licences authentiques</Val> pour les logiciels installés. Aucune
-          installation ne contournе une licence et ne repose sur des moyens
+          installation ne contourne une licence et ne repose sur des moyens
           illicites : cette exigence est non négociable.
         </p>
         <p>
+          Pour les prestations de rétro-gaming et d&apos;émulation (GAM-002), le
+          client déclare disposer des droits nécessaires sur les ROM, BIOS,
+          images de jeux et autres contenus utilisés, ou recourir à des
+          contenus libres de droits. Aucune fourniture de ROM, BIOS ou contenu
+          protégé n&apos;est incluse dans la prestation.
+        </p>
+        <p>
           Les délais annoncés sont des délais indicatifs, engagés de bonne
-          foi. Un délai d'approvisionnement de pièce, l'indisponibilité du
-          matériel ou un report demandé par le client peuvent les modifier ;
+          foi. Un délai d&apos;approvisionnement de pièce, l&apos;indisponibilité
+          du matériel ou un report demandé par le client peuvent les modifier ;
           le client est informé dès que le prestataire en a connaissance.
         </p>
       </LegalSection>
@@ -285,20 +295,52 @@ export default function Cgps() {
           conservés à la fin de l'intervention.
         </p>
         <p>
-          Conformément au RGPD (règle n° 2016/679) et à la loi
+          Conformément au règlement (UE) 2016/679 (RGPD) et à la loi
           Informatique et Libertés, les données personnelles du client
           ne sont conservées que le temps nécessaire à la facturation et au
-          suivi de la prestation. Le détail est décrit sur la{" "}
-          <Lien to="/confidentialite">page Confidentialité</Lien>.
+          suivi de la prestation. Le détail des durées et des droits est décrit
+          sur la page <Lien to="/confidentialite">Confidentialité</Lien>.
         </p>
       </LegalSection>
 
       {/* 11 -------------------------------------------------------------- */}
-      <LegalSection index="11" title="Tarifs, facturation et paiement">
+      <LegalSection index="11" title="Forfaits, tarifs, facturation et paiement">
         <p>
-          Les tarifs sont communiqués <Val>avant toute intervention</Val>,
-          sur devis ou sur demande directe. Aucun tarif n'est appliqué sans
-          que le client ait été informé au préalable.
+          Les prix des forfaits sont affichés sur les pages de services, pour
+          la durée estimée qui y est indiquée. Les tarifs sont communiqués
+          avant toute intervention, sur devis ou sur demande directe ; aucun
+          tarif n&apos;est appliqué sans que le client ait été informé au
+          préalable.
+        </p>
+        <p>
+          Les durées affichées sont des estimations. Si l&apos;état du
+          matériel, le volume de données ou une demande complémentaire du
+          client nécessite un dépassement, la poursuite de l&apos;intervention
+          fait l&apos;objet d&apos;un devis complémentaire accepté avant de
+          continuer (section 03).
+        </p>
+        <p>
+          Les forfaits couvrent la main-d&apos;œuvre et les opérations
+          listées. Ne sont pas inclus, sauf mention contraire : les pièces et
+          composants matériels (ex. INS-002), les abonnements cloud et
+          supports de stockage (ex. SVG-001), le matériel et les équipements
+          (ex. GAM-002, IA-001). Chaque forfait précise, le cas échéant, ses
+          exclusions ; le devis les rappelle.
+        </p>
+        <p>
+          <strong className="text-blanc">Diagnostic (DIA-001).</strong> Le
+          diagnostic est facturé 40 € lorsqu'il est réalisé seul et offert
+          lorsqu'il est suivi d'une réparation ou d'une autre prestation
+          confiée au prestataire, dans les conditions de la section 04.
+        </p>
+        <p>
+          <strong className="text-blanc">
+            Récupération de données (SVG-002).
+          </strong>{" "}
+          La formule Premium (150 €) n&apos;est due qu&apos;en cas de{" "}
+          <Val>récupération réussie</Val> : si aucune donnée n&apos;est
+          récupérée, aucun montant n&apos;est facturé au titre de cette
+          formule.
         </p>
         <p>
           Le paiement s'effectue selon les modalités acceptées sur devis.
@@ -377,6 +419,37 @@ export default function Cgps() {
           en cours d'exécution selon devis, suivent les règles spécifiques
           prévues par ces mêmes articles.
         </p>
+        <p>
+          Vous pouvez notifier votre rétractation par tout moyen dénué
+          d&apos;ambiguïté, ou utiliser le modèle ci-dessous :
+        </p>
+        <div className="border border-bordure bg-graphite/40 p-4 font-mono text-xs leading-relaxed text-texte2">
+          <p className="font-medium text-blanc">
+            Formulaire type de rétractation
+          </p>
+          <p>
+            À l&apos;attention de Singularity-informatique — courriel :{" "}
+            {SITE.email} ; adresse : voir la section 01 des{" "}
+            <Lien to="/mentions-legales">mentions légales</Lien>.
+          </p>
+          <p>
+            Je/Nous vous notifie/notifions par la présente ma/notre
+            rétractation du contrat portant sur la vente du bien / pour la
+            prestation de services ci-dessous :
+          </p>
+          <p>
+            Commandé le … / reçu le … :
+            <br />
+            Nom du ou des consommateurs :
+            <br />
+            Adresse du ou des consommateurs :
+            <br />
+            Signature du ou des consommateurs (uniquement en cas de
+            notification du présent formulaire sur papier) :
+            <br />
+            Date :
+          </p>
+        </div>
       </LegalSection>
 
       {/* 14 -------------------------------------------------------------- */}
@@ -427,7 +500,7 @@ export default function Cgps() {
           prestataire par écrit.
         </p>
         <p>
-          <Placeholder label="Médiateur de la consommation retenu : dénomination, adresse et modalités de saisine (adhésion en cours)" />
+          <Placeholder label="Médiateur de la consommation : dénomination, adresse et modalités de saisine à compléter (adhésion en cours)" />
         </p>
       </LegalSection>
     </LegalPage>

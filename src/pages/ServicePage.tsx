@@ -9,6 +9,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import StatusPill from "@/components/StatusPill";
 import PrerequisitesTerminal from "@/components/PrerequisitesTerminal";
+import ForfaitsTerminal from "@/components/ForfaitsTerminal";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { serviceSrcSet } from "@/data/imageDimensions";
 import { smoothScrollTo } from "@/utils/scroll";
@@ -234,7 +235,7 @@ export default function ServicePage() {
               <Reveal key={p.ref} delay={i * 60}>
                 {/*Bloc en deux colonnes : le contenu de la prestation à gauche,
                    la fenêtre de prérequis (ou le visuel de repli) à droite. */}
-                <article className="group neon-hover relative grid gap-6 border border-bordure bg-graphite/50 p-6 transition-all duration-300 hover:bg-graphite md:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10">
+                <article className="group neon-hover relative grid gap-6 border border-bordure bg-graphite/50 p-6 transition-all duration-300 hover:bg-graphite md:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-10">
                   <span
                     aria-hidden="true"
                     className="absolute inset-y-0 left-0 w-px"
@@ -308,15 +309,25 @@ export default function ServicePage() {
                     </div>
                   </div>
 
-                  {/* — Prérequis : fenêtre de terminal macOS — */}
-                  {p.prerequisites?.length ? (
+                  {/* — Forfaits et prérequis : une seule fenêtre de terminal
+                      (piste B1). Les forfaits sont à gauche, les prérequis
+                      dans leur accordéon à droite. — */}
+                  {p.forfaits?.length ? (
+                    <ForfaitsTerminal
+                      reference={p.ref}
+                      title={p.title}
+                      forfaits={p.forfaits}
+                      prerequisites={p.prerequisites}
+                      className="w-full min-w-0 self-start"
+                    />
+                  ) : p.prerequisites?.length ? (
                     <PrerequisitesTerminal
                       reference={p.ref}
                       items={p.prerequisites}
-                      className="w-full self-center"
+                      className="w-full self-start"
                     />
                   ) : p.image ? (
-                    <div className="w-full max-w-[260px] self-center justify-self-start md:justify-self-end">
+                    <div className="w-full max-w-[260px] self-start justify-self-start md:justify-self-end">
                       <div className="relative overflow-hidden border border-bordure bg-surface/40 p-1">
                         <Picture
                           src={p.image}

@@ -19,7 +19,7 @@ const FONDATIONS: ToolEntry[] = [
   {
     forWhat: "Construire un chiffrement intégral",
     name: "VeraCrypt",
-    url: "https://www.veracrypt.fr/",
+    url: "https://veracrypt.io/",
     description:
       "Chiffrement complet de disques, de partitions et de clés USB : un ordinateur perdu ou volé ne livre plus rien sans la clé. L'héritier direct de TrueCrypt, maintenu activement et gratuitement.",
     why: "Logiciel libre doté d'un code auditable, dont le chiffrement rend les données illisibles sans la clé : ce que l'on ne peut pas lire ne peut ni être revendu ni être exploité. Une hygiène de base recommandée par les guides officiels — mais encore trop peu appliquée.",

@@ -35,7 +35,7 @@ const VALUES = [
 export default function Home() {
   usePageMeta(
     "Services informatiques & sécurité numérique pour particuliers",
-    "Singularity informatique fonde son approche sur la transparence des prestations, la durabilité des solutions et une attention constante portée à la sécurité et à la protection de vos données. Votre vie privée n'est pas une option, c’est notre engagement."
+    "Services informatiques & sécurité numérique pour particuliers, Vendée Ouest & Finistère Sud : diagnostic, assistance, protection, sauvegarde, entretien, gaming."
   );
 
   return (

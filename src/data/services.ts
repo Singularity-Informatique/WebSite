@@ -31,6 +31,25 @@ export interface Prerequisite {
   detail: string;
 }
 
+/** Informations commerciales d'un forfait, affichées dans la fenêtre
+ *  de type terminal de la prestation. Les prérequis restent accessibles
+ *  dans un bloc replié sous cette fenêtre. */
+export interface ForfaitInfo {
+  /** Nom du forfait (ex. "Standard"). */
+  name: string;
+  /** Couleur associée au forfait : "sable", "ambre" ou "orange". */
+  color: string;
+  /** Prix affiché (ex. "40 €"). */
+  price: string;
+  /** Durée estimée (ex. "2–3 h"). */
+  duration: string;
+  /** Liste des éléments inclus dans le forfait. */
+  included: string[];
+  /** Éléments explicitement exclus du forfait (pièces, matériel,
+   *  abonnements…), affichés à part sous « Non inclus ». */
+  exclusions?: string[];
+}
+
 /** Action concrète d'une prestation : un mot-clé mis en gras, puis son
  *  détail. La liste reste courte (3 à 4 entrées) pour un balayage rapide. */
 export interface PrestationAction {
@@ -71,6 +90,11 @@ export interface ServiceBlock {
   /** Prérequis à réunir avant l'intervention. Optionnel : en l'absence de
    *  liste, la prestation conserve sa mise en page d'origine. */
   prerequisites?: Prerequisite[];
+  /** Forfaits commerciaux associés à la prestation (un seul ou plusieurs
+   *  niveaux). Lorsqu'ils sont présents, ils sont affichés dans la fenêtre
+   *  de type terminal avec dépliage au clic ; les prérequis éventuels
+   *  restent accessibles dans un accordéon replié sous cette fenêtre. */
+  forfaits?: ForfaitInfo[];
 }
 
 export interface Service {
@@ -161,14 +185,19 @@ export const SERVICES: Service[] = [
             detail: "Réactivité du système, utilisation des ressources et stabilité générale.",
           },
         ],
-        prerequisites: [
+        forfaits: [
           {
-            label: "Traçabilité de l'appareil",
-            detail: "Historique des interventions, changements de composants et éventuels dommages physiques ou liquides.",
-          },
-          {
-            label: "Contexte de la panne",
-            detail: "Les symptômes observés, leur fréquence et, si possible, les messages d'erreur.",
+            name: "Standard",
+            color: "ambre",
+            price: "40 €",
+            duration: "~ 1h",
+            included: [
+              "50+ points de contrôle",
+              "20+ relevés de capteurs",
+              "Tests de santé approfondis",
+              "Rapport d'intervention",
+              "Diagnostic offert (0 €) si une réparation ou une prestation est ensuite confiée à Singularity — 40 € pour un diagnostic seul",
+            ],
           },
         ],
       },
@@ -206,6 +235,20 @@ export const SERVICES: Service[] = [
           {
             label: "Accès administrateur",
             detail: "Un compte disposant des droits nécessaires aux réglages du système.",
+          },
+        ],
+        forfaits: [
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "50 €",
+            duration: "~ 1h",
+            included: [
+              "Assistance à distance sécurisée",
+              "1 à 3 problèmes traités",
+              "Vérifications de fin d'intervention (stabilité, sécurité, fonctionnement)",
+              "Rapport d'intervention",
+            ],
           },
         ],
       },
@@ -264,6 +307,44 @@ export const SERVICES: Service[] = [
             detail: "Une copie à jour de vos fichiers importants, avant toute modification du système.",
           },
         ],
+        forfaits: [
+          {
+            name: "Essentiel",
+            color: "sable",
+            price: "60 €",
+            duration: "~ 1h",
+            included: [
+              "40+ mesures de sécurité fondamentales",
+              "Contrôle des mises à jour du système et des protections",
+              "Installation & configuration d'un gestionnaire de mots de passe",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
+          },
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "100 €",
+            duration: "~ 2h",
+            included: [
+              "Forfait Essentiel",
+              "50+ paramètres de sécurité renforcés",
+              "Protection contre les attaques courantes",
+              "Installation & configuration d'un VPN et navigateur sécurisé",
+            ],
+          },
+          {
+            name: "Premium",
+            color: "orange",
+            price: "150 €",
+            duration: "~ 3h",
+            included: [
+              "Forfait Standard",
+              "100+ stratégies & politiques de sécurité avancées",
+              "Application des recommandations CIS Benchmarks compatibles",
+              "Évaluation comparative du niveau de sécurité avant et après intervention",
+            ],
+          },
+        ],
       },
       {
         ref: "SEC-002",
@@ -293,6 +374,21 @@ export const SERVICES: Service[] = [
           {
             label: "Maîtrise de l'environnement",
             detail: "Isolation de l'équipement du réseau afin de limiter la propagation éventuelle des menaces.",
+          },
+        ],
+        forfaits: [
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "100 €",
+            duration: "~ 3h",
+            included: [
+              "60+ points d'ancrage inspectés",
+              "100+ vérifications techniques approfondies du système",
+              "Analyses croisées avec des outils de détection complémentaires",
+              "Réparation des dommages causés par les infections",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
           },
         ],
       },
@@ -329,6 +425,21 @@ export const SERVICES: Service[] = [
             detail: "La liste, même approximative, des équipements connectés au réseau domestique.",
           },
         ],
+        forfaits: [
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "100 €",
+            duration: "~ 2h",
+            included: [
+              "25+ vérifications de paramètres de sécurité",
+              "Sécurisation du Wi-Fi (WPA3, WPS, MDP)",
+              "Analyse des appareils connectés et détection des inconnus",
+              "Protection des accès",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
+          },
+        ],
       },
     ],
     metaTitle: "Sécurité & protection",
@@ -363,7 +474,7 @@ export const SERVICES: Service[] = [
           },
           {
             label: "Maintenance thermique",
-            detail: "Vérification de l'état de la pâte thermique et remplacement si nécessaire.",
+            detail: "Vérification de l'état de la pâte thermique et des pads, remplacement si nécessaire.",
           },
           {
             label: "Contrôle du refroidissement",
@@ -378,6 +489,22 @@ export const SERVICES: Service[] = [
           {
             label: "Signalement des anomalies",
             detail: "Toute modification de configuration, réparation antérieure ou particularité matérielle susceptible d'influencer l'intervention doit être communiquée.",
+          },
+        ],
+        forfaits: [
+          {
+            name: "Premium",
+            color: "orange",
+            price: "100 €",
+            duration: "~ 2h",
+            included: [
+              "15+ points de contrôle matériel",
+              "10+ zones de dépoussiérage",
+              "Nettoyage à l'air sec, précautions antistatiques et alcool isopropylique",
+              "Vérification de l'état de la pâte et des pads thermiques ; remplacement si nécessaire",
+              "Mesures thermiques avant/après",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
           },
         ],
       },
@@ -430,6 +557,47 @@ export const SERVICES: Service[] = [
             detail: "Une copie à jour de vos fichiers importants, avant les opérations d'optimisations & nettoyage.",
           },
         ],
+        forfaits: [
+          {
+            name: "Essentiel",
+            color: "sable",
+            price: "50 €",
+            duration: "~ 1h",
+            included: [
+              "Nettoyage basique des fichiers temporaires et caches",
+              "Optimisation du démarrage, des services et processus",
+              "Mises à jour système et pilotes",
+              "Mesures de performances avant/après",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
+          },
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "100 €",
+            duration: "~ 2h",
+            included: [
+              "Forfait Essentiel",
+              "Assainissement des programmes obsolètes & logiciels superflus",
+              "Optimisation des paramètres Windows, confidentialité et télémétrie",
+              "Maintenance et intégrité de Windows",
+              "Maintenance des disques SSD/HDD",
+            ],
+          },
+          {
+            name: "Premium",
+            color: "orange",
+            price: "150 €",
+            duration: "~ 4h",
+            included: [
+              "Forfait Standard",
+              "Nettoyage avancé des processus, services, caches et résidus système",
+              "Optimisation avancée et ciblée des composants et paramètres Windows",
+              "Allégement de Windows et optimisation avancée des performances système",
+              "Optimisation réseau, DNS et connectivité",
+            ],
+          },
+        ],
       },
     ],
     metaTitle: "Entretien & performance",
@@ -456,7 +624,7 @@ export const SERVICES: Service[] = [
       {
         ref: "SVG-001",
         title: "Stratégie de Sauvegarde des Données",
-        status: "actif",
+        status: "dev",
         objectif: "Préserver. Sécuriser. Restaurer.",
         actions: [
           {
@@ -484,6 +652,20 @@ export const SERVICES: Service[] = [
           {
             label: "Espace de stockage cloud",
             detail: "Un compte actif et un quota adapté pour la copie hors site.",
+          },
+        ],
+        forfaits: [
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "100 €",
+            duration: "~ 2h",
+            included: [
+              "Mise en œuvre d'une stratégie de sauvegarde selon la règle 3-2-1",
+              "Automatisation des sauvegardes",
+              "Tests de restauration & vérification de l'intégrité des copies",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
           },
         ],
       },
@@ -522,6 +704,34 @@ export const SERVICES: Service[] = [
           {
             label: "Support de restitution",
             detail: "Un support de destination adapté, disposant de l'espace nécessaire, doit être fourni pour permettre la restitution des fichiers récupérés.",
+          },
+        ],
+        forfaits: [
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "100 €",
+            duration: "~ 2h",
+            included: [
+              "Diagnostic du support",
+              "Extraction des données effacées d'un support sain",
+              "Vérification de l'intégrité des fichiers",
+              "Copie des fichiers retrouvés et transfert sur un support sain",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
+          },
+          {
+            name: "Premium",
+            color: "orange",
+            price: "150 €",
+            duration: "~ 4h",
+            included: [
+              "Forfait Standard",
+              "3 moteurs de récupération complémentaires",
+              "Tentatives d'extraction des données corrompues d'un support défectueux",
+              "Forfait Premium dû uniquement en cas de récupération réussie (aucun frais en cas d'échec)",
+              "Orientation vers un laboratoire spécialisé si nécessaire",
+            ],
           },
         ],
       },
@@ -579,11 +789,38 @@ export const SERVICES: Service[] = [
             detail: "Les accès à votre messagerie et aux services à réinstaller.",
           },
         ],
+        forfaits: [
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "80 €",
+            duration: "~ 2h",
+            included: [
+              "Réinstallation complète du système d'exploitation",
+              "Installation des pilotes et mises à jour essentiels",
+              "Sauvegarde et restauration du profil et des données personnelles",
+              "Installation et configuration des logiciels essentiels",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
+          },
+          {
+            name: "Premium",
+            color: "orange",
+            price: "120 €",
+            duration: "~ 3h",
+            included: [
+              "Forfait Standard",
+              "Configuration avancée et optimisation du système",
+              "Renforcement de la confidentialité et gestion de la télémétrie",
+              "Configuration des paramètres avancés de sécurité et de protection",
+            ],
+          },
+        ],
       },
       {
         ref: "INS-002",
         title: "Mise à Niveau Matérielle",
-        status: "revision",
+        status: "dev",
         objectif: "Plus de potentiel avec une mise à niveau ciblée.",
         actions: [
           {
@@ -607,6 +844,21 @@ export const SERVICES: Service[] = [
           {
             label: "Particularités de l'équipement",
             detail: "Les composants déjà remplacés ou les modifications matérielles précédentes doivent être communiqués.",
+          },
+        ],
+        forfaits: [
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "100 €",
+            duration: "~ 2h",
+            included: [
+              "Analyse de la configuration et des possibilités d'évolution",
+              "Conseil et sélection des composants compatibles",
+              "Installation et remplacement des composants",
+              "Configuration et vérification du matériel installé",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
           },
         ],
       },
@@ -666,6 +918,23 @@ export const SERVICES: Service[] = [
             detail: "Les accès à votre messagerie et aux services à configurer.",
           },
         ],
+        forfaits: [
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "120 €",
+            duration: "~ 3h",
+            included: [
+              "Diagnostic et contrôle technique du matériel",
+              "Nettoyage physique de l'équipement",
+              "Effacement sécurisé des données (parcours appareil cédé)",
+              "Déploiement et configuration du système d'exploitation",
+              "Installation des pilotes, mises à jour & logiciels essentiels",
+              "Migration des données et reprise de l'environnement (parcours appareil conservé)",
+              "Rapport d'intervention détaillé + Carnet d'entretien numérique",
+            ],
+          },
+        ],
       },
     ],
     metaTitle: "Installation, réparation & évolution",
@@ -717,14 +986,32 @@ export const SERVICES: Service[] = [
             detail: "Comparatif des performances avant et après intervention.",
           },
         ],
-        prerequisites: [
+        forfaits: [
           {
-            label: "Configuration fonctionnelle",
-            detail: "Un PC qui démarre, avec les jeux concernés déjà installés.",
+            name: "Standard",
+            color: "ambre",
+            price: "100 €",
+            duration: "~ 2h",
+            included: [
+              "Analyse des performances et diagnostic matériel",
+              "Optimisation du système et des pilotes",
+              "Ajustement personnalisé des paramètres graphiques",
+              "Contrôle des FPS, températures et benchmark avant/après",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
           },
           {
-            label: "Signalement des problèmes",
-            detail: "Les ralentissements, chutes de FPS, saccades ou problèmes de fluidité doivent être communiqués.",
+            name: "Premium",
+            color: "orange",
+            price: "150 €",
+            duration: "~ 4h",
+            included: [
+              "Forfait Standard",
+              "Optimisation avancée et ciblée des performances",
+              "Analyse des 1 % Low et des frametimes",
+              "Overclocking des composants sur accord préalable",
+              "Optimisation des paramètres réseau et réduction de la latence",
+            ],
           },
         ],
       },
@@ -752,9 +1039,22 @@ export const SERVICES: Service[] = [
             label: "Espace de stockage",
             detail: "Un disque disposant de la place nécessaire pour la bibliothèque et les émulations.",
           },
+        ],
+        forfaits: [
           {
-            label: "Manettes à configurer",
-            detail: "Les contrôleurs prévus pour la station rétro, avec leurs câbles ou adaptateurs.",
+            name: "Premium",
+            color: "orange",
+            price: "150 €",
+            duration: "~ 3h",
+            included: [
+              "Sélection et configuration d'une station de rétrogaming",
+              "Structuration de la bibliothèque",
+              "Configuration des manettes",
+              "Gestion des sauvegardes",
+              "Contrôle de la stabilité et optimisation des performances",
+              "Accompagnement à l'autonomie",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
           },
         ],
       },
@@ -786,7 +1086,7 @@ export const SERVICES: Service[] = [
       {
         ref: "IA-001",
         title: "Assistant IA Local & Accès Sécurisé",
-        status: "actif",
+        status: "dev",
         objectif: "Un assistant privé, disponible partout, sans rien concéder.",
         actions: [
           {
@@ -805,6 +1105,14 @@ export const SERVICES: Service[] = [
             label: "Modèles et comptes",
             detail: "Sélection selon votre matériel et gestion des utilisateurs.",
           },
+          {
+            label: "Domotique",
+            detail: "Interface de gestion et de contrôle domotique.",
+          },
+          {
+            label: "Wake-on-LAN",
+            detail: "Mise en service du réveil à distance de la machine.",
+          },
         ],
         prerequisites: [
           {
@@ -814,6 +1122,38 @@ export const SERVICES: Service[] = [
           {
             label: "Réseau domestique stable",
             detail: "Une connexion fiable et un routeur permettant la mise en place de l'accès distant chiffré.",
+          },
+          {
+            label: "Compatibilité domotique et Wake-on-LAN (Premium)",
+            detail: "Des équipements domotiques compatibles avec l'interface de gestion, et une machine ou une carte réseau prenant en charge le réveil à distance.",
+          },
+        ],
+        forfaits: [
+          {
+            name: "Standard",
+            color: "ambre",
+            price: "150 €",
+            duration: "~ 3h",
+            included: [
+              "Installation d'un assistant IA en local",
+              "Installation d'une interface centralisée d'accès aux assistants IA",
+              "Optimisation des modèles d'IA selon les capacités matérielles",
+              "30 minutes de formation personnalisée et accompagnement",
+              "Rapport d'intervention + Carnet d'entretien",
+            ],
+          },
+          {
+            name: "Premium",
+            color: "orange",
+            price: "300 €",
+            duration: "~ 6h",
+            included: [
+              "Forfait Standard",
+              "Installation et configuration de modèles d'IA multimodaux spécialisés",
+              "Mise en place d'un accès distant sécurisé et chiffré",
+              "Installation d'une interface de gestion et de contrôle domotique",
+              "Mise en service de la fonction Wake-on-LAN",
+            ],
           },
         ],
       },
