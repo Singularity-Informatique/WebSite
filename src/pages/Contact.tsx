@@ -387,7 +387,7 @@ export default function Contact() {
               noValidate={false}
             >
               <h2 className="font-display text-2xl font-semibold text-blanc">
-                Décrivez votre besoin
+                Comment pouvons-nous vous aider ?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-texte2">
                 Ce formulaire prépare un message dans votre propre logiciel de

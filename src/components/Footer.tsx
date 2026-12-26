@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { FaXTwitter } from "react-icons/fa6";
-import { SiInstagram, SiMastodon } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa6";
+import { SiMastodon } from "react-icons/si";
 import Logo from "@/components/Logo";
 import Placeholder from "@/components/Placeholder";
 import { SERVICES } from "@/data/services";
@@ -9,24 +9,17 @@ import { SITE, isEmailPlaceholder } from "@/config";
 
 /**
  * Réseaux sociaux du pied de page : profils publics de l'activité
- * (X, Instagram, Mastodon).
+ * (LinkedIn, Mastodon).
  *
- * Couleurs : celles des marques, en aplat. Le noir officiel de X
- * (#000000) serait invisible sur le fond sombre : il est remplacé par le
- * blanc chromé du site. Instagram et Mastodon gardent leur teinte exacte.
+ * Couleurs : celles des marques, en aplat. LinkedIn garde son bleu
+ * officiel (#0A66C2) et Mastodon sa teinte exacte.
  */
 const SOCIAL_LINKS = [
   {
-    name: "X",
-    url: "https://x.com/Singularity_FR",
-    Logo: FaXTwitter,
-    color: "#f1f2f4",
-  },
-  {
-    name: "Instagram",
-    url: "https://www.instagram.com/singularity_informatique",
-    Logo: SiInstagram,
-    color: "#ff0069",
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/singularityfr",
+    Logo: FaLinkedin,
+    color: "#0A66C2",
   },
   {
     name: "Mastodon",

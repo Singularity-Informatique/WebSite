@@ -196,7 +196,7 @@ export const SERVICES: Service[] = [
               "20+ relevés de capteurs",
               "Tests de santé approfondis",
               "Rapport d'intervention",
-              "Diagnostic offert (0 €) si une réparation ou une prestation est ensuite confiée à Singularity — 40 € pour un diagnostic seul",
+              "Diagnostic offert sous condition de réparation",
             ],
           },
         ],
@@ -1136,7 +1136,7 @@ export const SERVICES: Service[] = [
             duration: "~ 3h",
             included: [
               "Installation d'un assistant IA en local",
-              "Installation d'une interface centralisée d'accès aux assistants IA",
+              "Mise en place d'une interface IA centralisée",
               "Optimisation des modèles d'IA selon les capacités matérielles",
               "30 minutes de formation personnalisée et accompagnement",
               "Rapport d'intervention + Carnet d'entretien",
