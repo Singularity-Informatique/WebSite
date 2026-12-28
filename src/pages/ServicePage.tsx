@@ -315,7 +315,6 @@ export default function ServicePage() {
                   {p.forfaits?.length ? (
                     <ForfaitsTerminal
                       reference={p.ref}
-                      title={p.title}
                       forfaits={p.forfaits}
                       prerequisites={p.prerequisites}
                       className="w-full min-w-0 self-start"

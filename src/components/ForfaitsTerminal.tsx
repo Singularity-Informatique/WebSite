@@ -4,10 +4,8 @@ import type { ForfaitInfo, Prerequisite } from "@/data/services";
 import { cn } from "@/utils/cn";
 
 interface ForfaitsTerminalProps {
-  /** Référence de la prestation, utilisée pour le badge et le bouton « Demander l'offre ». */
+  /** Référence de la prestation, utilisée pour le lien « Demander l'offre ». */
   reference: string;
-  /** Titre de la prestation, affiché dans le bandeau d'en-tête de la fenêtre. */
-  title: string;
   /** Liste des forfaits à afficher (un seul ou plusieurs niveaux). */
   forfaits: ForfaitInfo[];
   /** Prérequis à réunir avant l'intervention, affichés dans la même fenêtre. */
@@ -31,8 +29,6 @@ const BAR_COLOR: Record<string, string> = {
  * Fenêtre de terminal façon macOS regroupant les forfaits commerciaux et les
  * prérequis d'une prestation (piste B1) :
  * - barre de titre macOS inchangée (pastilles + bouton « Demander l'offre ») ;
- * - bandeau d'en-tête : badge de référence, mention « Forfaits & prérequis »,
- *   titre de la prestation ;
  * - corps scindé : les forfaits en lignes de console à gauche, les prérequis
  *   dans un accordéon à droite. Sous 560 px de large, les prérequis passent
  *   sous les forfaits.
@@ -42,7 +38,6 @@ const BAR_COLOR: Record<string, string> = {
  */
 export default function ForfaitsTerminal({
   reference,
-  title,
   forfaits,
   prerequisites,
   className,
@@ -55,7 +50,6 @@ export default function ForfaitsTerminal({
   };
 
   const hasPrereqs = Boolean(prerequisites?.length);
-  const eyebrow = hasPrereqs ? "Forfaits & prérequis" : "Forfaits";
 
   return (
     <div
@@ -96,27 +90,6 @@ export default function ForfaitsTerminal({
         >
           Demander l'offre
         </Link>
-      </div>
-
-      {/* En-tête : badge de référence, mention, titre de la prestation */}
-      <div
-        className="relative z-10 flex items-center gap-3 border-b border-[#26242b] px-5 py-3"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(255, 121, 0, 0.055), rgba(255, 121, 0, 0) 58%)",
-        }}
-      >
-        <span className="inline-flex flex-none items-center rounded-[3px] border border-ambre/40 bg-ambre/10 px-2.5 py-[3px] font-mono text-[10px] leading-none font-semibold tracking-[0.12em] text-ambre uppercase">
-          {reference}
-        </span>
-        <div className="flex min-w-0 flex-col gap-px">
-          <span className="font-mono text-[9px] leading-[1.4] font-medium tracking-[0.22em] text-texte2 uppercase">
-            {eyebrow}
-          </span>
-          <span className="font-display text-sm leading-[1.3] font-semibold tracking-[0.01em] text-blanc">
-            {title}
-          </span>
-        </div>
       </div>
 
       {/* Corps scindé : forfaits à gauche, prérequis à droite */}
@@ -168,9 +141,11 @@ export default function ForfaitsTerminal({
                         <span className="text-blanc">/</span>
                         <span className="ml-1 text-blanc">{forfait.price}</span>
                       </span>
-                      <span className="text-[12px] text-texte2">
-                        · {forfait.duration}
-                      </span>
+                      {forfait.duration ? (
+                        <span className="text-[12px] text-texte2">
+                          · {forfait.duration}
+                        </span>
+                      ) : null}
                     </span>
                   </span>
                   <span

@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Logo from "@/components/Logo";
 import { SERVICES } from "@/data/services";
 import { RESOURCE_CATEGORIES } from "@/data/resources";
 import { cn } from "@/utils/cn";
 import { createPortal } from "react-dom";
 
-const NAV_LINK =
-  "relative inline-flex items-center gap-1.5 font-display text-sm font-medium tracking-wide text-texte2 transition-colors duration-300 hover:text-blanc " +
-  "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-orange2 after:transition-all after:duration-300 hover:after:w-full";
+const NAV_LINK = "nav-link-neon font-display text-sm font-medium tracking-wide";
 
 function navLinkClass(active: boolean) {
-  return cn(NAV_LINK, active && "text-blanc after:w-full");
+  return cn(NAV_LINK, active && "is-active");
 }
 
 /**
@@ -180,9 +178,9 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        "header-neon fixed inset-x-0 top-0 z-50 transition-all duration-500",
         scrolled
-          ? "border-b border-bordure/70 bg-noir/85 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md"
+          ? "border-b border-bordure/70 bg-gradient-to-b from-noir2/95 to-noir/95 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       )}
     >
@@ -191,7 +189,7 @@ export default function Header() {
 
         {/* Navigation ordinateur */}
         <nav
-          className="hidden items-center gap-9 lg:flex"
+          className="hidden items-center gap-6 lg:flex xl:gap-9"
           aria-label="Navigation principale"
         >
           <NavLink to="/" end className={({ isActive }) => navLinkClass(isActive)}>
@@ -210,7 +208,11 @@ export default function Header() {
               onClick={() =>
                 setOpenMenu((m) => (m === "services" ? null : "services"))
               }
-              className={cn(NAV_LINK, "cursor-pointer", servicesActive && "text-blanc after:w-full")}
+              className={cn(
+                NAV_LINK,
+                "cursor-pointer",
+                (servicesActive || openMenu === "services") && "is-active"
+              )}
             >
               Services
               <ChevronDown
@@ -224,32 +226,29 @@ export default function Header() {
 
             <div
               className={cn(
-                "absolute top-full left-1/2 w-[360px] min-w-[360px] -translate-x-1/2 pt-4 transition-all duration-300",
+                "absolute top-full left-1/2 z-10 w-[360px] min-w-[360px] -translate-x-1/2 pt-4 transition-all duration-300",
                 openMenu === "services"
                   ? "visible translate-y-0 opacity-100"
                   : "invisible -translate-y-1 opacity-0"
               )}
             >
-              <div className="border border-bordure bg-noir2/95 p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md">
+              <div className="nav-panel-neon">
                 {SERVICES.map((s) => (
                   <NavLink
                     key={s.slug}
                     to={`/services/${s.slug}`}
                     className={({ isActive }) =>
-                      cn(
-                        "group flex items-center gap-4 rounded-sm px-4 py-3 transition-colors duration-200 hover:bg-surface",
-                        isActive && "bg-surface/70"
-                      )
+                      cn("nav-item-neon group", isActive && "is-active")
                     }
                   >
-                    <span className="font-mono text-[11px] text-orange2">
+                    <span className="w-5 shrink-0 font-mono text-[11px] text-orange2">
                       {s.number}
                     </span>
                     <span className="block font-display text-sm font-semibold text-blanc">
                       {s.navName}
                     </span>
                     <ArrowUpRight
-                      className="ml-auto h-4 w-4 text-texte2 opacity-0 transition-all duration-200 group-hover:text-orange2 group-hover:opacity-100"
+                      className="ml-auto h-4 w-4 shrink-0 text-texte2 opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ambre group-hover:opacity-100 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:text-ambre group-focus-visible:opacity-100"
                       aria-hidden="true"
                     />
                   </NavLink>
@@ -270,7 +269,11 @@ export default function Header() {
               onClick={() =>
                 setOpenMenu((m) => (m === "ressources" ? null : "ressources"))
               }
-              className={cn(NAV_LINK, "cursor-pointer", ressourcesActive && "text-blanc after:w-full")}
+              className={cn(
+                NAV_LINK,
+                "cursor-pointer",
+                (ressourcesActive || openMenu === "ressources") && "is-active"
+              )}
             >
               Centre de ressources
               <ChevronDown
@@ -284,32 +287,29 @@ export default function Header() {
 
             <div
               className={cn(
-                "absolute top-full left-1/2 w-[360px] min-w-[360px] -translate-x-1/2 pt-4 transition-all duration-300",
+                "absolute top-full left-1/2 z-10 w-[360px] min-w-[360px] -translate-x-1/2 pt-4 transition-all duration-300",
                 openMenu === "ressources"
                   ? "visible translate-y-0 opacity-100"
                   : "invisible -translate-y-1 opacity-0"
               )}
             >
-              <div className="border border-bordure bg-noir2/95 p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md">
+              <div className="nav-panel-neon">
                 {RESOURCE_CATEGORIES.map((r) => (
                   <NavLink
                     key={r.slug}
                     to={r.to}
                     className={({ isActive }) =>
-                      cn(
-                        "group flex items-center gap-4 rounded-sm px-4 py-3 transition-colors duration-200 hover:bg-surface",
-                        isActive && "bg-surface/70"
-                      )
+                      cn("nav-item-neon group", isActive && "is-active")
                     }
                   >
-                    <span className="font-mono text-[11px] text-orange2">
+                    <span className="w-5 shrink-0 font-mono text-[11px] text-orange2">
                       {r.number}
                     </span>
                     <span className="block font-display text-sm font-semibold text-blanc">
                       {r.navName}
                     </span>
                     <ArrowUpRight
-                      className="ml-auto h-4 w-4 text-texte2 opacity-0 transition-all duration-200 group-hover:text-orange2 group-hover:opacity-100"
+                      className="ml-auto h-4 w-4 shrink-0 text-texte2 opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ambre group-hover:opacity-100 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:text-ambre group-focus-visible:opacity-100"
                       aria-hidden="true"
                     />
                   </NavLink>
@@ -324,21 +324,27 @@ export default function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <Link to="/contact" className="btn btn-primary px-5 py-2.5">
+          <Link to="/contact" className="btn btn-primary group whitespace-nowrap px-5 py-2.5">
             Nous contacter
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
-        {/* Bouton du menu mobile */}
+        {/* Bouton du menu mobile (hamburger animé en croix à l'ouverture) */}
         <button
           ref={burgerRef}
           type="button"
           onClick={() => setMenuOpen(true)}
           aria-label="Ouvrir le menu de navigation"
           aria-expanded={menuOpen}
-          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-bordure bg-noir2/60 text-blanc transition-colors hover:border-orange2/50 lg:hidden"
+          className={cn("burger-neon lg:hidden", menuOpen && "is-open")}
         >
-          <Menu className="h-5 w-5" aria-hidden="true" />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
         </button>
       </div>
 
@@ -352,7 +358,7 @@ export default function Header() {
           aria-hidden={!menuOpen}
           inert={!menuOpen}
           className={cn(
-            "fixed inset-0 z-100 flex flex-col overflow-hidden bg-noir",
+            "header-mobile-menu fixed inset-0 z-100 flex flex-col overflow-hidden",
             "h-screen w-full max-w-none",
             "transition-opacity duration-300 lg:hidden",
             menuOpen
@@ -373,14 +379,16 @@ export default function Header() {
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Fermer le menu de navigation"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-bordure bg-noir2/60 text-blanc transition-colors hover:border-orange2/50"
+              className={cn("burger-neon", menuOpen && "is-open")}
             >
-              <X className="h-5 w-5" aria-hidden="true" />
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
             </button>
           </div>
 
-          <nav className="container-x relative z-10 flex-1 min-h-0 w-full overflow-x-hidden overflow-y-auto overscroll-contain bg-noir pt-8 pb-10">
-            <ul className="space-y-1">
+          <nav className="container-x relative z-10 flex-1 min-h-0 w-full overflow-x-hidden overflow-y-auto overscroll-contain pt-8 pb-10">
+            <ul>
               {/* Accueil */}
               <li
                 className={cn(
@@ -393,12 +401,10 @@ export default function Header() {
                   to="/"
                   end
                   className={({ isActive }) =>
-                    cn(
-                      "flex items-baseline gap-4 border-b border-bordure/60 py-4 font-display text-xl font-semibold transition-colors",
-                      isActive ? "text-ambre2" : "text-blanc hover:text-ambre2"
-                    )
+                    cn("m-nav-link", isActive && "is-active")
                   }
                 >
+                  <span className="m-nav-num">01</span>
                   Accueil
                 </NavLink>
               </li>
@@ -417,16 +423,21 @@ export default function Header() {
                     setMobileGroup(mobileGroup === "Services" ? null : "Services")
                   }
                   aria-expanded={mobileGroup === "Services"}
-                  className="flex w-full items-baseline gap-4 border-b border-bordure/60 py-4 text-left font-display text-xl font-semibold text-blanc transition-colors hover:text-ambre2"
+                  className={cn(
+                    "m-nav-link cursor-pointer",
+                    (mobileGroup === "Services" || servicesActive) && "is-active"
+                  )}
                 >
+                  <span className="m-nav-num">02</span>
                   Services
-                  <ChevronDown
-                    className={cn(
-                      "h-4 w-4 transition-transform duration-300",
-                      mobileGroup === "Services" && "rotate-180"
-                    )}
-                    aria-hidden="true"
-                  />
+                  <span className="m-nav-chip" aria-hidden="true">
+                    <ChevronDown
+                      className={cn(
+                        "h-3.5 w-3.5 transition-transform duration-300",
+                        mobileGroup === "Services" && "rotate-180"
+                      )}
+                    />
+                  </span>
                 </button>
               </li>
 
@@ -443,15 +454,10 @@ export default function Header() {
                     <NavLink
                       to={`/services/${s.slug}`}
                       className={({ isActive }) =>
-                        cn(
-                          "flex items-baseline gap-4 border-b border-bordure/60 py-4 font-display text-xl font-semibold transition-colors",
-                          isActive ? "text-ambre2" : "text-blanc hover:text-ambre2"
-                        )
+                        cn("m-nav-sublink", isActive && "is-active")
                       }
                     >
-                      <span className="font-mono text-xs font-normal text-orange2">
-                        {s.number}
-                      </span>
+                      <span className="m-nav-num">{s.number}</span>
                       {s.navName}
                     </NavLink>
                   </li>
@@ -471,16 +477,21 @@ export default function Header() {
                     setMobileGroup(mobileGroup === "Ressources" ? null : "Ressources")
                   }
                   aria-expanded={mobileGroup === "Ressources"}
-                  className="flex w-full items-baseline gap-4 border-b border-bordure/60 py-4 text-left font-display text-xl font-semibold text-blanc transition-colors hover:text-ambre2"
+                  className={cn(
+                    "m-nav-link cursor-pointer",
+                    (mobileGroup === "Ressources" || ressourcesActive) && "is-active"
+                  )}
                 >
+                  <span className="m-nav-num">03</span>
                   Centre de ressources
-                  <ChevronDown
-                    className={cn(
-                      "h-4 w-4 transition-transform duration-300",
-                      mobileGroup === "Ressources" && "rotate-180"
-                    )}
-                    aria-hidden="true"
-                  />
+                  <span className="m-nav-chip" aria-hidden="true">
+                    <ChevronDown
+                      className={cn(
+                        "h-3.5 w-3.5 transition-transform duration-300",
+                        mobileGroup === "Ressources" && "rotate-180"
+                      )}
+                    />
+                  </span>
                 </button>
               </li>
 
@@ -497,15 +508,10 @@ export default function Header() {
                     <NavLink
                       to={r.to}
                       className={({ isActive }) =>
-                        cn(
-                          "flex items-baseline gap-4 border-b border-bordure/60 py-4 font-display text-xl font-semibold transition-colors",
-                          isActive ? "text-ambre2" : "text-blanc hover:text-ambre2"
-                        )
+                        cn("m-nav-sublink", isActive && "is-active")
                       }
                     >
-                      <span className="font-mono text-xs font-normal text-orange2">
-                        {r.number}
-                      </span>
+                      <span className="m-nav-num">{r.number}</span>
                       {r.navName}
                     </NavLink>
                   </li>
@@ -522,12 +528,10 @@ export default function Header() {
                 <NavLink
                   to="/contact"
                   className={({ isActive }) =>
-                    cn(
-                      "flex items-baseline gap-4 border-b border-bordure/60 py-4 font-display text-xl font-semibold transition-colors",
-                      isActive ? "text-ambre2" : "text-blanc hover:text-ambre2"
-                    )
+                    cn("m-nav-link", isActive && "is-active")
                   }
                 >
+                  <span className="m-nav-num">04</span>
                   Contact
                 </NavLink>
               </li>
@@ -544,11 +548,15 @@ export default function Header() {
                   : "translate-y-4 opacity-0"
               )}
             >
-              <Link to="/contact" className="btn btn-primary w-full">
+              <Link
+                to="/contact"
+                className="btn btn-primary w-full gap-2 bg-orange2/10 px-4 py-[15px] text-[11.5px] tracking-[0.14em] uppercase shadow-[0_0_24px_-10px_rgba(255,122,0,0.5)] hover:shadow-[0_0_0_1px_rgba(255,122,0,0.3),0_0_28px_-4px_rgba(255,122,0,0.55)]"
+              >
                 Nous contacter
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <p className="mt-6 font-mono text-[10px] tracking-[0.22em] text-texte2/90 uppercase">
+              <p className="mt-[22px] font-mono text-[9px] leading-[1.85] tracking-[0.2em] text-texte2/80 uppercase">
                 Un Numérique Responsable. L'éthique Comme Fondation. La Sécurité Par Conception.
               </p>
             </div>

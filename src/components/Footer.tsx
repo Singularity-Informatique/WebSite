@@ -17,7 +17,7 @@ import { SITE, isEmailPlaceholder } from "@/config";
 const SOCIAL_LINKS = [
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/singularityfr",
+    url: "https://www.linkedin.com/company/singularity-fr",
     Logo: FaLinkedin,
     color: "#0A66C2",
   },

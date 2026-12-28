@@ -312,7 +312,7 @@ export const SERVICES: Service[] = [
             name: "Essentiel",
             color: "sable",
             price: "60 €",
-            duration: "~ 1h",
+            duration: "~ 24h",
             included: [
               "40+ mesures de sécurité fondamentales",
               "Contrôle des mises à jour du système et des protections",
@@ -324,7 +324,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "100 €",
-            duration: "~ 2h",
+            duration: "~ 48h",
             included: [
               "Forfait Essentiel",
               "50+ paramètres de sécurité renforcés",
@@ -336,7 +336,7 @@ export const SERVICES: Service[] = [
             name: "Premium",
             color: "orange",
             price: "150 €",
-            duration: "~ 3h",
+            duration: "~ 72h",
             included: [
               "Forfait Standard",
               "100+ stratégies & politiques de sécurité avancées",
@@ -381,7 +381,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "100 €",
-            duration: "~ 3h",
+            duration: "~ 48h",
             included: [
               "60+ points d'ancrage inspectés",
               "100+ vérifications techniques approfondies du système",
@@ -395,7 +395,7 @@ export const SERVICES: Service[] = [
       {
         ref: "SEC-003",
         title: "Sécurisation du Réseau Domestique",
-        status: "dev",
+        status: "revision",
         objectif: "Mettre votre réseau domestique à l'abri des accès indésirables.",
         actions: [
           {
@@ -430,7 +430,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "100 €",
-            duration: "~ 2h",
+            duration: "",
             included: [
               "25+ vérifications de paramètres de sécurité",
               "Sécurisation du Wi-Fi (WPA3, WPS, MDP)",
@@ -496,7 +496,7 @@ export const SERVICES: Service[] = [
             name: "Premium",
             color: "orange",
             price: "100 €",
-            duration: "~ 2h",
+            duration: "~ 48h",
             included: [
               "15+ points de contrôle matériel",
               "10+ zones de dépoussiérage",
@@ -562,7 +562,7 @@ export const SERVICES: Service[] = [
             name: "Essentiel",
             color: "sable",
             price: "50 €",
-            duration: "~ 1h",
+            duration: "~ 24h",
             included: [
               "Nettoyage basique des fichiers temporaires et caches",
               "Optimisation du démarrage, des services et processus",
@@ -575,7 +575,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "100 €",
-            duration: "~ 2h",
+            duration: "~ 48h",
             included: [
               "Forfait Essentiel",
               "Assainissement des programmes obsolètes & logiciels superflus",
@@ -588,7 +588,7 @@ export const SERVICES: Service[] = [
             name: "Premium",
             color: "orange",
             price: "150 €",
-            duration: "~ 4h",
+            duration: "~ 48h",
             included: [
               "Forfait Standard",
               "Nettoyage avancé des processus, services, caches et résidus système",
@@ -659,7 +659,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "100 €",
-            duration: "~ 2h",
+            duration: "~ 48h",
             included: [
               "Mise en œuvre d'une stratégie de sauvegarde selon la règle 3-2-1",
               "Automatisation des sauvegardes",
@@ -711,26 +711,27 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "100 €",
-            duration: "~ 2h",
+            duration: "~ 48h",
             included: [
               "Diagnostic du support",
               "Extraction des données effacées d'un support sain",
               "Vérification de l'intégrité des fichiers",
               "Copie des fichiers retrouvés et transfert sur un support sain",
               "Rapport d'intervention + Carnet d'entretien",
+              "Forfait Standard facturé uniquement en cas de récupération réussie (en cas d'échec, seul le diagnostic est facturé)",
             ],
           },
           {
             name: "Premium",
             color: "orange",
             price: "150 €",
-            duration: "~ 4h",
+            duration: "~ 72h",
             included: [
               "Forfait Standard",
               "3 moteurs de récupération complémentaires",
               "Tentatives d'extraction des données corrompues d'un support défectueux",
-              "Forfait Premium dû uniquement en cas de récupération réussie (aucun frais en cas d'échec)",
               "Orientation vers un laboratoire spécialisé si nécessaire",
+              "Forfait Premium facturé uniquement en cas de récupération réussie (en cas d'échec, seul le diagnostic est facturé)",
             ],
           },
         ],
@@ -794,7 +795,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "80 €",
-            duration: "~ 2h",
+            duration: "~ 24h",
             included: [
               "Réinstallation complète du système d'exploitation",
               "Installation des pilotes et mises à jour essentiels",
@@ -807,7 +808,7 @@ export const SERVICES: Service[] = [
             name: "Premium",
             color: "orange",
             price: "120 €",
-            duration: "~ 3h",
+            duration: "~ 48h",
             included: [
               "Forfait Standard",
               "Configuration avancée et optimisation du système",
@@ -851,7 +852,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "100 €",
-            duration: "~ 2h",
+            duration: "~ 48h",
             included: [
               "Analyse de la configuration et des possibilités d'évolution",
               "Conseil et sélection des composants compatibles",
@@ -923,7 +924,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "120 €",
-            duration: "~ 3h",
+            duration: "~ 48h",
             included: [
               "Diagnostic et contrôle technique du matériel",
               "Nettoyage physique de l'équipement",
@@ -966,7 +967,7 @@ export const SERVICES: Service[] = [
       {
         ref: "GAM-001",
         title: "Optimisation des Performances de Jeu",
-        status: "dev",
+        status: "revision",
         objectif: "Plus de stabilité. Une meilleure fluidité. Des réglages maîtrisés.",
         actions: [
           {
@@ -991,7 +992,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "100 €",
-            duration: "~ 2h",
+            duration: "~ 24h",
             included: [
               "Analyse des performances et diagnostic matériel",
               "Optimisation du système et des pilotes",
@@ -1004,7 +1005,7 @@ export const SERVICES: Service[] = [
             name: "Premium",
             color: "orange",
             price: "150 €",
-            duration: "~ 4h",
+            duration: "~ 48h",
             included: [
               "Forfait Standard",
               "Optimisation avancée et ciblée des performances",
@@ -1045,7 +1046,7 @@ export const SERVICES: Service[] = [
             name: "Premium",
             color: "orange",
             price: "150 €",
-            duration: "~ 3h",
+            duration: "~ 48h",
             included: [
               "Sélection et configuration d'une station de rétrogaming",
               "Structuration de la bibliothèque",
@@ -1133,7 +1134,7 @@ export const SERVICES: Service[] = [
             name: "Standard",
             color: "ambre",
             price: "150 €",
-            duration: "~ 3h",
+            duration: "~ 48h",
             included: [
               "Installation d'un assistant IA en local",
               "Mise en place d'une interface IA centralisée",
@@ -1146,7 +1147,7 @@ export const SERVICES: Service[] = [
             name: "Premium",
             color: "orange",
             price: "300 €",
-            duration: "~ 6h",
+            duration: "~ 72h",
             included: [
               "Forfait Standard",
               "Installation et configuration de modèles d'IA multimodaux spécialisés",

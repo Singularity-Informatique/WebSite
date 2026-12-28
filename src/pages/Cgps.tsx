@@ -14,7 +14,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
  * jours, pratique de secteur) reste ajustable.
  * ------------------------------------------------------------------------- */
 
-const LAST_UPDATE = "25 décembre 2026";
+const LAST_UPDATE = "28 décembre 2026";
 
 /** Valeur clé d'une liste ou d'une phrase (mis en évidence). */
 function Val({ children }: { children: ReactNode }) {
@@ -337,10 +337,9 @@ export default function Cgps() {
           <strong className="text-blanc">
             Récupération de données (SVG-002).
           </strong>{" "}
-          La formule Premium (150 €) n&apos;est due qu&apos;en cas de{" "}
-          <Val>récupération réussie</Val> : si aucune donnée n&apos;est
-          récupérée, aucun montant n&apos;est facturé au titre de cette
-          formule.
+          Les forfaits Standard et Premium ne sont facturés qu&apos;en cas
+          de <Val>récupération réussie</Val>. En cas d&apos;échec, seul le
+          diagnostic est facturé.
         </p>
         <p>
           Le paiement s'effectue selon les modalités acceptées sur devis.
